@@ -1,0 +1,156 @@
+/* ============================================================================
+   Menu page
+   ========================================================================== */
+
+/* Dark hero — matches the transparent header, same language as the homepage. */
+.menu-hero {
+  background:
+    radial-gradient(46rem 30rem at 78% 18%, rgba(246, 201, 0, 0.08), transparent 60%),
+    linear-gradient(160deg, var(--green-ink) 0%, var(--green) 70%, var(--green-mid) 100%);
+  color: var(--cream);
+  text-align: center;
+}
+
+.menu-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  padding-top: clamp(8rem, 16vh, 11rem);
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.menu-hero-inner .display {
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.menu-hero .lead {
+  color: var(--on-dark-muted);
+  max-width: 48ch;
+}
+
+/* Featured dishes */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.featured-art {
+  padding: 2rem 1.5rem 0.5rem;
+  background: linear-gradient(180deg, var(--green-sage) 0%, var(--cream-soft) 70%);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+}
+
+.featured-art svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.featured-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.featured-price {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+/* Menu list */
+.menu-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.menu-category h2 {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--yellow);
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-item-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.menu-item-price {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+.menu-item-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* Closing note */
+.menu-note {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--r-md);
+  background: var(--green-sage);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.menu-note p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 380;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  color: var(--green-ink);
+}
+
+@media (max-width: 860px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-inline: auto;
+    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .menu-sections {
+    grid-template-columns: 1fr;
+  }
+}

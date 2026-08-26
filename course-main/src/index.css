@@ -1,0 +1,569 @@
+/* ============================================================================
+   LITTLE LEMON — Editorial Design System
+   ----------------------------------------------------------------------------
+   1.  Design tokens (color, type, radius, spacing, motion)
+   2.  Reset & base
+   3.  Accessibility (focus, selection, skip-link, reduced-motion)
+   4.  Typography (Fraunces display, Karla body, eyebrow labels)
+   5.  Layout system (container, section rhythm, grid)
+   6.  Buttons & links
+   7.  Surfaces
+   8.  Motion primitives (reveal, line reveal, delays)
+   9.  Animations & keyframes
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette — Little Lemon identity, refined for print-like warmth */
+  --green: #17362e;        /* primary dark green */
+  --green-ink: #102b24;    /* deepest green (footer, dark blocks) */
+  --green-mid: #1d3f36;    /* mid green for plates / fills */
+  --green-moss: #3f5c51;   /* leaf / secondary green */
+  --green-sage: #dce7df;   /* muted sage surface */
+  --green-sage-2: #eef3ee;
+
+  --cream: #f7f3e8;        /* warm cream — primary background */
+  --cream-soft: #fbf9f2;   /* softer cream surface */
+  --sand: #efe8d8;
+
+  --yellow: #f6c900;       /* lemon yellow — accent */
+  --yellow-soft: #ffd83d;  /* warm yellow */
+  --yellow-pale: #f7eab0;
+
+  --coral: #f29470;        /* coral / peach accent */
+  --coral-soft: #f6c4ad;
+  --coral-pale: #fbe3d6;
+
+  --ink: #17362e;          /* text on light */
+  --muted: #66736d;        /* secondary text */
+  --line: rgba(23, 54, 46, 0.16);   /* hairline borders */
+  --line-strong: rgba(23, 54, 46, 0.3);
+
+  --white: #ffffff;
+  --danger: #b8482f;
+  --danger-bg: #fbe9e2;
+
+  /* Semantic aliases */
+  --bg: var(--cream);
+  --surface: var(--cream-soft);
+  --text: var(--ink);
+  --on-dark: var(--cream);
+  --on-dark-muted: rgba(247, 243, 232, 0.72);
+
+  /* Type */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-brand: 'Markazi Text', Georgia, serif;
+  --font-body: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Radii — restrained, editorial */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  /* Elevation — nearly flat, border-led */
+  --shadow-xs: 0 1px 2px rgba(16, 43, 36, 0.05);
+  --shadow-sm: 0 2px 6px rgba(16, 43, 36, 0.05), 0 12px 28px rgba(16, 43, 36, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 43, 36, 0.07), 0 20px 48px rgba(16, 43, 36, 0.1);
+  --focus-ring: 0 0 0 3px rgba(246, 201, 0, 0.5);
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --section-pad: clamp(5rem, 11vw, 8.5rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.4s;
+  --dur-slow: 0.7s;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Reset & base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Accessibility
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--green-ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  background: var(--green-ink);
+  color: var(--cream);
+  font-weight: 700;
+  border-radius: var(--r-xs);
+  transform: translateY(-400%);
+  transition: transform 0.2s var(--ease);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Slim scrollbar (WebKit) */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(23, 54, 46, 0.3);
+    border-radius: 999px;
+    border: 3px solid var(--cream);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(23, 54, 46, 0.5);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   4. Typography
+   -------------------------------------------------------------------------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(3.1rem, 8.5vw, 7rem);
+  line-height: 0.99;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.display em {
+  font-style: italic;
+  font-weight: 360;
+  color: var(--coral);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Eyebrow label — small caps sans with a coral tick */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background: var(--coral);
+}
+.eyebrow--light {
+  color: var(--yellow-soft);
+}
+.eyebrow--light::before {
+  background: var(--yellow);
+}
+.eyebrow--dark {
+  color: var(--ink);
+}
+.eyebrow--dark::before {
+  background: var(--coral);
+}
+
+.lead {
+  font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ----------------------------------------------------------------------------
+   5. Layout system
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: 900px;
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+/* Section rhythm: dark → light → muted → light → dark */
+.section--dark {
+  background: var(--green-ink);
+  color: var(--on-dark);
+}
+.section--dark .lead {
+  color: var(--on-dark-muted);
+}
+.section--sage {
+  background: var(--green-sage-2);
+}
+.section--cream-soft {
+  background: var(--cream-soft);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.section-head__copy {
+  max-width: 52ch;
+}
+.section-head .eyebrow {
+  margin-bottom: 1rem;
+}
+.section-head h2 {
+  margin-bottom: 0.9rem;
+}
+.section-head p {
+  max-width: 46ch;
+}
+
+/* Simple utility grid */
+.grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+.grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Buttons & links
+   -------------------------------------------------------------------------- */
+.btn {
+  --btn-bg: var(--yellow);
+  --btn-fg: var(--green-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--r-xs);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  transition:
+    transform var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn .arrow {
+  transition: transform var(--dur) var(--ease);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn--dark {
+  --btn-bg: var(--green-ink);
+  --btn-fg: var(--cream);
+}
+.btn--dark:hover {
+  background: var(--green);
+}
+.btn--coral {
+  --btn-bg: var(--coral);
+  --btn-fg: var(--green-ink);
+}
+.btn--coral:hover {
+  --btn-bg: var(--coral-soft);
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.btn--ghost:hover {
+  background: rgba(23, 54, 46, 0.06);
+}
+.btn--ghost-light {
+  --btn-bg: transparent;
+  --btn-fg: var(--cream);
+  box-shadow: inset 0 0 0 1.5px rgba(247, 243, 232, 0.55);
+}
+.btn--ghost-light:hover {
+  background: rgba(247, 243, 232, 0.1);
+}
+.btn--lg {
+  min-height: 54px;
+  padding: 1rem 2rem;
+  font-size: 1.02rem;
+}
+
+/* Editorial text link — underline reveal */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--green);
+  position: relative;
+}
+.text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1.5px;
+  width: 100%;
+  background: var(--coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.text-link:hover::after {
+  transform: scaleX(1);
+}
+.text-link .arrow {
+  transition: transform var(--dur) var(--ease);
+}
+.text-link:hover .arrow {
+  transform: translateX(4px);
+}
+.text-link--light {
+  color: var(--on-dark);
+}
+
+/* ----------------------------------------------------------------------------
+   7. Surfaces — light, border-led, barely elevated
+   -------------------------------------------------------------------------- */
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+
+.surface--padded {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* ----------------------------------------------------------------------------
+   8. Motion primitives
+   -------------------------------------------------------------------------- */
+/* Scroll-reveal (JS toggles .is-in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headline line reveal — wrap each line in .h-line > span */
+.h-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* prevent descender clipping */
+}
+.h-line > span {
+  display: block;
+  transform: translateY(115%);
+  animation: line-up 1.05s var(--ease) forwards;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+/* Generic staggered entrance on load */
+.rise {
+  opacity: 0;
+  animation: rise-up 0.9s var(--ease) forwards;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Delay helpers (used with .rise / .h-line) */
+.delay-1 { --rise-delay: 0.1s; --line-delay: 0.08s; }
+.delay-2 { --rise-delay: 0.22s; --line-delay: 0.2s; }
+.delay-3 { --rise-delay: 0.34s; --line-delay: 0.32s; }
+.delay-4 { --rise-delay: 0.46s; --line-delay: 0.44s; }
+.delay-5 { --rise-delay: 0.58s; --line-delay: 0.56s; }
+
+/* ----------------------------------------------------------------------------
+   9. Animations & keyframes
+   -------------------------------------------------------------------------- */
+@keyframes line-up {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .h-line > span {
+    transform: none;
+  }
+}

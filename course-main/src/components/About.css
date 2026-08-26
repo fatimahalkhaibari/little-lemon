@@ -1,0 +1,78 @@
+/* ============================================================================
+   About section & page
+   ========================================================================== */
+
+/* Dark hero header */
+.about-hero {
+  background:
+    radial-gradient(42rem 30rem at 30% 10%, rgba(246, 201, 0, 0.08), transparent 60%),
+    radial-gradient(30rem 20rem at 80% 90%, rgba(242, 148, 112, 0.06), transparent 60%),
+    linear-gradient(155deg, var(--green-ink) 0%, var(--green) 65%, var(--green-mid) 100%);
+  color: var(--cream);
+  text-align: center;
+}
+
+.about-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  padding-top: clamp(8rem, 16vh, 11rem);
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+.about-hero-inner .display {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.about-hero-inner .lead {
+  color: var(--on-dark-muted);
+  max-width: 48ch;
+}
+
+/* Main content grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.about-copy .lead {
+  max-width: 44ch;
+}
+
+.about-copy p:not(.lead) {
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.about-art svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-copy {
+    align-items: flex-start;
+  }
+
+  .about-art {
+    order: -1;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}

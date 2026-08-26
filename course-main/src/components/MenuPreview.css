@@ -1,0 +1,125 @@
+/* ============================================================
+   Menu preview — horizontal scroll strip on dark green.
+   ============================================================ */
+
+.menu-preview {
+  padding-block: var(--section-pad);
+  background:
+    radial-gradient(40rem 26rem at 90% 0%, rgba(246, 201, 0, 0.07), transparent 60%),
+    var(--green-ink);
+  overflow: hidden;
+}
+
+/* Scrollable strip — snaps to each card, edge-faded. */
+.preview-track {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem var(--gutter) 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  scrollbar-width: none; /* Firefox */
+}
+
+.preview-track::-webkit-scrollbar {
+  display: none; /* Chromium / Safari */
+}
+
+.preview-card {
+  scroll-snap-align: start;
+  flex: 0 0 clamp(230px, 24vw, 290px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-decoration: none;
+  padding: 1.5rem;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(247, 243, 232, 0.14);
+  background: rgba(247, 243, 232, 0.04);
+  transition:
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.preview-card:hover {
+  background: rgba(247, 243, 232, 0.08);
+  border-color: rgba(246, 201, 0, 0.4);
+  transform: translateY(-4px);
+}
+
+.preview-card__plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(246, 201, 0, 0.16), transparent 70%);
+}
+
+.preview-card__plate svg {
+  width: 78%;
+  height: auto;
+}
+
+.preview-card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-card__name {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 1.3rem;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+
+.preview-card__desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--on-dark-muted);
+  margin-bottom: 0.85rem;
+}
+
+.preview-card__price {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--yellow);
+}
+
+/* Hint line under the strip */
+.preview-hint {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  margin-top: 0.5rem;
+}
+
+.preview-hint__line {
+  flex: 1;
+  max-width: 4rem;
+  height: 1px;
+  background: rgba(247, 243, 232, 0.25);
+}
+
+.preview-hint__arrow {
+  color: var(--yellow);
+}
+
+/* Give the strip a little breathing room on the right so the
+   last card can fully snap into place. */
+@media (max-width: 640px) {
+  .preview-track {
+    padding-inline: var(--gutter);
+  }
+}

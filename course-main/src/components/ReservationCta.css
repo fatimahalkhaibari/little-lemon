@@ -1,0 +1,42 @@
+/* ============================================================
+   Reservation CTA — a full-bleed lemon-yellow band, type-led.
+   ============================================================ */
+
+.reserve-cta {
+  background:
+    radial-gradient(34rem 20rem at 15% 120%, rgba(242, 148, 112, 0.35), transparent 60%),
+    var(--yellow);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.reserve-cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.reserve-cta .eyebrow {
+  margin-bottom: 1.25rem;
+}
+
+.reserve-cta-title {
+  color: var(--green-ink);
+  margin-bottom: 1.25rem;
+}
+
+.reserve-cta-title em {
+  color: var(--green);
+}
+
+.reserve-cta-lead {
+  max-width: 46ch;
+  color: rgba(23, 54, 46, 0.72);
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 560px) {
+  .reserve-cta-title {
+    font-size: clamp(2.5rem, 12vw, 3.4rem);
+  }
+}

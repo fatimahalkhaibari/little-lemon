@@ -1,0 +1,232 @@
+/* ============================================================
+   Editorial header
+   Transparent + light text over dark heroes; on scroll (or over
+   light heroes) it settles into a cream panel with a hairline.
+   ============================================================ */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  transition:
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* --- Solid (scrolled) state ---------------------------------- */
+.site-header.is-solid {
+  height: 62px;
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header.is-solid .brand__text,
+.site-header.is-solid .nav-link {
+  color: var(--ink);
+}
+
+.site-header.is-solid .brand__text em {
+  color: var(--green-moss);
+}
+
+/* --- Brand ---------------------------------------------------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand__mark {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.brand__text {
+  font-family: var(--font-brand);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  transition: color 0.4s ease;
+}
+
+.brand__text em {
+  font-style: normal;
+  color: var(--yellow);
+  transition: color 0.4s ease;
+}
+
+/* --- Navigation ---------------------------------------------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+}
+
+.nav-link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(247, 243, 232, 0.82);
+  padding: 0.5rem 0;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover {
+  color: var(--cream);
+}
+
+.nav-link.is-active {
+  color: var(--cream);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-header.is-solid .nav-link:hover,
+.site-header.is-solid .nav-link.is-active {
+  color: var(--green-ink);
+}
+
+/* --- Right-hand CTA + toggle -------------------------------- */
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-cta {
+  font-size: 0.88rem;
+  padding: 0.62rem 1.1rem;
+  white-space: nowrap;
+}
+
+/* Hamburger — appears only below the nav breakpoint */
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle__bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cream);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    background-color 0.4s ease;
+}
+
+.site-header.is-solid .nav-toggle__bar {
+  background: var(--ink);
+}
+
+.nav-toggle__bar:nth-child(1) { top: 15px; }
+.nav-toggle__bar:nth-child(2) { top: 21px; }
+.nav-toggle__bar:nth-child(3) { top: 27px; }
+
+.nav-toggle.is-active .nav-toggle__bar:nth-child(1) {
+  top: 21px;
+  transform: rotate(45deg);
+}
+.nav-toggle.is-active .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.is-active .nav-toggle__bar:nth-child(3) {
+  top: 21px;
+  transform: rotate(-45deg);
+}
+
+/* --- Mobile menu --------------------------------------------- */
+@media (max-width: 900px) {
+  .site-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(78vw, 320px);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 6rem 2rem 3rem;
+    background: var(--green-ink);
+    box-shadow: -1.25rem 0 3rem rgba(16, 43, 36, 0.45);
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-nav.is-open {
+    transform: translateX(0);
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    padding: 0.85rem 0;
+    width: 100%;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+    z-index: 110;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}
